@@ -9,6 +9,7 @@ un=os.getenv("un")
 ps=os.getenv("ps")
 db=os.getenv("db")
 p=os.getenv("port")
+p=int(p)
 
 
 url=URL.create(
