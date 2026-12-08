@@ -4,19 +4,19 @@ from sqlalchemy.engine import URL
 import os
 from dotenv import load_dotenv
 load_dotenv()
-a=os.getenv("a")
-b=os.getenv("b")
-c=os.getenv("c")
-d=os.getenv("d")
+hn=os.getenv("hn")
+un=os.getenv("un")
+ps=os.getenv("ps")
+db=os.getenv("db")
 p=os.getenv("port")
 
 
 url=URL.create(
     "mysql+pymysql",
-    username=b,
-    password=c,
-    host=a,
-    database=d,
+    username=un,
+    password=ps,
+    host=hn,
+    database=db,
     port=p
 )
 
