@@ -23,7 +23,8 @@ url=URL.create(
 
 e1 = create_engine(
     url,
-    connect_args={"ssl": {"ca": "ca.pem"}}
+    connect_args={"ssl": {"ca": "ca.pem"}},
+    pool_pre_ping=True
 )
 
 s1=sessionmaker(bind=e1)
