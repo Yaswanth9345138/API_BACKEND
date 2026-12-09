@@ -31,7 +31,7 @@ ca_path = os.getenv(
     str(BASE_DIR / "ca.pem")
 )
 
-engine = create_engine(
+e1 = create_engine(
     url,
     connect_args={
         "ssl": {
