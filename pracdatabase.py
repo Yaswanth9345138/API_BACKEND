@@ -3,6 +3,8 @@ from sqlalchemy.orm import sessionmaker,declarative_base
 from sqlalchemy.engine import URL
 import os
 from dotenv import load_dotenv
+from pathlib import Path
+
 load_dotenv()
 hn=os.getenv("hn")
 un=os.getenv("un")
@@ -22,9 +24,20 @@ url=URL.create(
 )
 
 
-e1 = create_engine(
+BASE_DIR = Path(__file__).resolve().parent
+
+ca_path = os.getenv(
+    "SSL_CA_CERT",
+    str(BASE_DIR / "ca.pem")
+)
+
+engine = create_engine(
     url,
-    connect_args={"ssl": {"ca": "ca.pem"}},
+    connect_args={
+        "ssl": {
+            "ca": ca_path
+        }
+    },
     pool_pre_ping=True
 )
 
