@@ -7,14 +7,14 @@ from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
 import jwt
 from datetime import datetime,timedelta,timezone
 from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
-
 import os
 from dotenv import load_dotenv
 load_dotenv()
 
 
 p1=PasswordHash.recommended()
-secret=os.getenv("secret")
+secret=os.getenv("seckey")
+
 security=HTTPBearer()
 
 app=FastAPI(title="STUDENT")
@@ -63,7 +63,6 @@ def get_curr_user(c1:HTTPAuthorizationCredentials=Depends(security),db=Depends(g
     if payload["exp"]==0:
         raise ExpiredSignatureError
     return payload
-    return{"studentname":payload["student name"],"stuage":payload["stuage"]}
 
 
 @app.get("/profile")
@@ -72,16 +71,12 @@ def profile(c1=Depends(get_curr_user)):
 
 @app.get("/age19")
 def age_19(u1=Depends(get_curr_user)):
-    if u1["stuage"]==19:
+    if u1["stuage"]!=19:
         raise HTTPException(status_code=404,detail="not found")
 
     return {"welcome ":u1["student name"]," your age is ":u1["stuage"]   }
 
     
-
-
-
-
 
 @app.post("/future req")
 def auth(s1:pracstureq,c1:HTTPAuthorizationCredentials=Depends(security),db=Depends(get_db)):
@@ -107,6 +102,8 @@ l1=[]
 @app.get("/students/cse")
 def getcsestu(db=Depends(get_db)):
     s2=db.query(pracstudb).filter(pracstudb.course=="CSE")
+    if s2 is None:
+        raise HTTPException(status_code=404,detail="Not found")
     for i in s2:
         l1.append(i.stuname)
     return l1
