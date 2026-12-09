@@ -5,6 +5,12 @@ import os
 from dotenv import load_dotenv
 from pathlib import Path
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CA_PATH = os.path.join(BASE_DIR, "ca.pem")
+
+print("CA CERTIFICATE PATH:", CA_PATH)
+print("CA FILE EXISTS:", os.path.exists(CA_PATH))
+
 load_dotenv()
 hn=os.getenv("hn")
 un=os.getenv("un")
