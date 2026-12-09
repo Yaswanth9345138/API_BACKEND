@@ -35,7 +35,7 @@ e1 = create_engine(
     url,
     connect_args={
         "ssl": {
-            "ca": ca_path
+            "ca": os.path.join(os.path.dirname(__file__), "ca.pem")
         }
     },
     pool_pre_ping=True
