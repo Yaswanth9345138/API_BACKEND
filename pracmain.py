@@ -1,12 +1,12 @@
 from fastapi import FastAPI,HTTPException,Depends
 from pracdatabase import get_db
-from pracmodels import pracstudb
+from pracmodels import defaultdb 
 from pracschema import pracstudent,pracpatch,pracstulogin,pracstureq
 from pwdlib import PasswordHash
 from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
 import jwt
 from datetime import datetime,timedelta,timezone
-from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
+from jwt.exceptions import ExpiredSignatureError,InvalidTokenError
 import os
 from dotenv import load_dotenv
 load_dotenv()
@@ -24,7 +24,7 @@ algm="HS256"
 def reg(s1:pracstudent,db=Depends(get_db)):
     text="yash"
     p2=p1.hash(s1.passw)
-    u1=pracstudb(
+    u1=defaultdb(
         stuid=s1.stuid,
         stuname=s1.stuname,
         stuage=s1.stuage,
@@ -40,7 +40,7 @@ def reg(s1:pracstudent,db=Depends(get_db)):
 
 @app.post("/login")
 def login(s1:pracstulogin,db=Depends(get_db)):
-    s2=db.query(pracstudb).filter(pracstudb.stuid==s1.stuid).first()
+    s2=db.query(defaultdb).filter(defaultdb.stuid==s1.stuid).first()
     if s2 is None:
         raise HTTPException(status_code=404,detail="not found")
 
@@ -78,6 +78,10 @@ def age_19(u1=Depends(get_curr_user)):
 
     
 
+
+
+
+
 @app.post("/future req")
 def auth(s1:pracstureq,c1:HTTPAuthorizationCredentials=Depends(security),db=Depends(get_db)):
     token=c1.credentials
@@ -92,7 +96,7 @@ def auth(s1:pracstureq,c1:HTTPAuthorizationCredentials=Depends(security),db=Depe
 
 @app.get("/wish/{id}")
 def wish(id:int,db=Depends(get_db)):
-    s1=db.query(pracstudb).filter(pracstudb.stuid==id).first()
+    s1=db.query(defaultdb).filter(defaultdb.stuid==id).first()
     if s1 is None:
         return{"welcome":"new user"}
     return {"name":s1.stuname,"age":s1.stuage}
@@ -101,16 +105,14 @@ def wish(id:int,db=Depends(get_db)):
 l1=[]
 @app.get("/students/cse")
 def getcsestu(db=Depends(get_db)):
-    s2=db.query(pracstudb).filter(pracstudb.course=="CSE")
-    if s2 is None:
-        raise HTTPException(status_code=404,detail="Not found")
+    s2=db.query(defaultdb).filter(defaultdb.course=="CSE")
     for i in s2:
         l1.append(i.stuname)
     return l1
 
 @app.patch("/studata")
 def patch(s1:pracpatch,db=Depends(get_db)):
-    s3=db.query(pracstudb).filter(pracstudb.stuid==s1.stuid).first()
+    s3=db.query(defaultdb).filter(defaultdb.stuid==s1.stuid).first()
 
     s3.stuage=s1.stuage
     s3.course=s1.course
@@ -119,7 +121,7 @@ def patch(s1:pracpatch,db=Depends(get_db)):
         
 @app.put("/modify")
 def modify(s2:pracstudent,db=Depends(get_db)):
-    s3=db.query(pracstudb).filter(pracstudb.stuid==s2.stuid).first()
+    s3=db.query(defaultdb).filter(defaultdb.stuid==s2.stuid).first()
 
     s3.stuname=s2.stuname
     s3.stuage=s2.stuage
@@ -130,11 +132,11 @@ def modify(s2:pracstudent,db=Depends(get_db)):
 
 @app.delete("/delete")
 def delstu(s1:pracstudent,db=Depends(get_db)):
-    s2=db.query(pracstudb).filter(pracstudb.stuid==s1.stuid).first()
+    s2=db.query(defaultdb).filter(defaultdb.stuid==s1.stuid).first()
     if s2 is None:
         raise HTTPException(status_code=404,detail="user not found")
 
-    u1=pracstudb(
+    u1=defaultdb(
         stuid=s2.stuid,
         stuname=s2.stuname,
         stuage=s2.stuage,
@@ -149,14 +151,14 @@ def delstu(s1:pracstudent,db=Depends(get_db)):
 
 @app.post("/postdata")
 def postdata(s1:pracstudent,db=Depends(get_db)):
-    s1=pracstudb(
+    s1=defaultdb(
         stuid=s1.stuid,
         stuname=s1.stuname,
         stuage=s1.stuage,
         course=s1.course,
         email=s1.email
         )    
-    s2=db.query(pracstudb).filter(pracstudb.email==s1.email).first()
+    s2=db.query(defaultdb).filter(defaultdb.email==s1.email).first()
     if s2 is None:
         db.add(s1)
     else:
