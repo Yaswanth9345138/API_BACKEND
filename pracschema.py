@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from pracmodels import pracstudb
+from pracmodels import defaultdb
 
 
 class pracstudent(BaseModel):
