@@ -13,7 +13,7 @@ load_dotenv()
 
 
 p1=PasswordHash.recommended()
-secret=os.getenv("seckey")
+secret="yashsoviet"
 
 security=HTTPBearer()
 
